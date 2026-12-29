@@ -1,0 +1,64 @@
+{
+  "enable_ai_commentary": {
+    "description": "启用零 Key 赛后 AI 锐评",
+    "type": "bool",
+    "default": true,
+    "obvious_hint": true,
+    "hint": "开启后直接复用 AstrBot 当前激活的默认大模型 (get_using_provider) 生成瑞士杂志卷首语风格的赛后锐评，无需额外配置任何第三方 API Key；经过严格程序比分校验，绝不幻觉虚构胜负。"
+  },
+  "enable_auto_broadcast": {
+    "description": "启用赛后自动群聊战报播报",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后，在群内发送 /开启战报播报 即可自动轮询本群已绑定成员的 5E / 完美世界 / 无畏契约 / 英雄联盟最新完赛对局，同局多人自动合并为一张 5v5 左右分栏海报并持久化去重。"
+  },
+  "broadcast_poll_interval_seconds": {
+    "description": "赛后自动播报轮询间隔（秒）",
+    "type": "int",
+    "default": 90,
+    "hint": "后台检查最新完赛对局的时间间隔，建议设置在 60 至 300 秒之间，兼顾实时性与上游接口礼貌限速。"
+  },
+  "prefer_local_playwright": {
+    "description": "优先使用本地 Playwright 离线高清渲染",
+    "type": "bool",
+    "default": true,
+    "hint": "检测到本地安装 playwright 及 Chromium/Edge/Chrome 时以 100% 离线 CSP 在 1.2 秒内直出高清 PNG；若环境未安装 Playwright，将自动无缝降级至 AstrBot 内置 html_render 服务。"
+  },
+  "render_scale_factor": {
+    "description": "海报渲染像素倍率 (DPI Scale)",
+    "type": "int",
+    "default": 2,
+    "hint": "本地 Playwright 渲染时的 device_scale_factor：2 为 Retina 2x 印刷级锐度（推荐），1 为轻量省流模式。"
+  },
+  "pw_token": {
+    "description": "完美世界竞技平台 Token（选填）",
+    "type": "string",
+    "default": "",
+    "obvious_hint": true,
+    "hint": "填入完美世界竞技平台 App 的 token 请求头后，即可使用 /完美绑定、/完美战绩、/完美上局、/cs每日群报 与完美天梯 10 人战报自动播报。留空不影响 5E 对战平台与掌瓦扫码等免配置功能。"
+  },
+  "pw_appversion": {
+    "description": "完美世界竞技平台 App 版本号",
+    "type": "string",
+    "default": "3.5.4.172",
+    "hint": "完美世界接口请求头中的 appversion 字段，默认 3.5.4.172。"
+  },
+  "pw_my_steam_id": {
+    "description": "完美世界查询发起者 SteamID64（选填）",
+    "type": "string",
+    "default": "",
+    "hint": "与 pw_token 对应的 17 位数字 SteamID64（如 76561198xxxxxxxxx）；留空时默认使用目标绑定玩家的 SteamID64。"
+  },
+  "wegame_lol_cookie": {
+    "description": "WeGame 英雄联盟国服 Cookie（选填）",
+    "type": "string",
+    "default": "",
+    "hint": "填入浏览器登录 wegame.com.cn 后的完整 Cookie 字符串（含 tgp_id / tgp_ticket 等），用于驱动 /lol绑定、/lol战绩、/lol上局 与英雄联盟国服 5v5 赛后战报播报。"
+  },
+  "wegame_val_cookie": {
+    "description": "WeGame 无畏契约国服 Cookie（选填）",
+    "type": "string",
+    "default": "",
+    "hint": "填入 WeGame 登录 Cookie 后可解锁 WeGame 国服无畏契约 5v5 对局详情与跨好友查询；即使留空，群友依然可随时通过 /瓦登录 使用掌上无畏契约扫码查询 /瓦战绩 与 /瓦商店。"
+  }
+}
