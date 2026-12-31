@@ -108,18 +108,57 @@ def test_zero_key_commentary_fact_guard_and_plugin_lifecycle(tmp_path: Path) -> 
             ev_demo = AstrMessageEvent("/战报预览 lol")
             demo_out = [r async for r in plugin.cmd_esports_demo(ev_demo)]
             assert len(demo_out) == 2 and demo_out[1]["type"] == "image"
+            demo_txt = demo_out[0]["text"]
+            assert (
+                "觉得海报好看的话，欢迎去 GitHub 点颗 Star 支持后续更新："
+                "https://github.com/rchuanq-byte/astrbot_plugin_esports_poster"
+            ) in demo_txt
+            assert "**" not in demo_txt
 
-            ev_help = AstrMessageEvent("/电竞帮助")
-            help_out = [r async for r in plugin.cmd_esports_help(ev_help)]
-            assert "极简电竞战报海报" in help_out[0]["text"]
+            # Regular commands and broadcasts must NEVER spam the GitHub Star prompt or raw '**' bold markers
+            regular_outputs: list[dict[str, str]] = []
+            regular_outputs.extend([r async for r in plugin.cmd_esports_help(AstrMessageEvent("/电竞帮助"))])
+            regular_outputs.extend([r async for r in plugin.cmd_pw_bind(AstrMessageEvent("/完美绑定 76561198012345678"))])
+            regular_outputs.extend([r async for r in plugin.cmd_pw_stats(AstrMessageEvent("/完美战绩"))])
+            regular_outputs.extend([r async for r in plugin.cmd_val_stats(AstrMessageEvent("/瓦战绩"))])
+            regular_outputs.extend([r async for r in plugin.cmd_val_shop(AstrMessageEvent("/瓦商店"))])
+            regular_outputs.extend([r async for r in plugin.cmd_lol_stats(AstrMessageEvent("/lol战绩"))])
+            regular_outputs.extend([r async for r in plugin.cmd_enable_broadcast(AstrMessageEvent("/开启战报播报"))])
+            regular_outputs.extend([r async for r in plugin.cmd_disable_broadcast(AstrMessageEvent("/关闭战报播报"))])
+            regular_outputs.extend([r async for r in plugin.cmd_disable_commentary(AstrMessageEvent("/关闭锐评"))])
+            regular_outputs.extend([r async for r in plugin.cmd_enable_commentary(AstrMessageEvent("/开启锐评"))])
 
-            ev_pw = AstrMessageEvent("/完美绑定 76561198012345678")
-            pw_out = [r async for r in plugin.cmd_pw_bind(ev_pw)]
-            assert "已绑定完美世界" in pw_out[0]["text"]
+            from astrbot_plugin_esports_poster.core.demo_data import build_demo_poster_spec
+            from astrbot_plugin_esports_poster.core.fivee_client import FiveEPlayer
 
-            ev_opt = AstrMessageEvent("/关闭锐评")
-            opt_out = [r async for r in plugin.cmd_disable_commentary(ev_opt)]
-            assert "已关闭" in opt_out[0]["text"]
+            async def _fake_resolve(sel: str) -> FiveEPlayer:
+                return FiveEPlayer(domain="niko", name="NiKo")
+
+            async def _fake_matches(dom: str):
+                return normalize_fivee_matches(
+                    [{"match_id": "g152-m9", "end_time": 1767000000, "map_name": "荒漠迷城", "is_win": 1, "group1_all_score": 13, "group2_all_score": 9, "kill": 24, "assist": 4, "death": 14, "rating": "1.35"}],
+                    now=1767000500,
+                )
+
+            plugin.fivee_client.resolve_player = _fake_resolve  # type: ignore[method-assign]
+            plugin.fivee_client.matches = _fake_matches  # type: ignore[method-assign]
+            fe_stats_out = [r async for r in plugin.cmd_fivee_stats(AstrMessageEvent("/5e战绩 NiKo"))]
+            assert len(fe_stats_out) == 1 and fe_stats_out[0]["type"] == "image"
+            regular_outputs.extend(fe_stats_out)
+
+            _, b_spec = build_demo_poster_spec("cs2")
+            await plugin._send_broadcast_poster("umo:g1", "⚔️ [5E 赛后战报] 荒漠迷城｜胜利", b_spec)
+            assert len(ctx.sent_messages) == 1
+            for kind_part, val_part in ctx.sent_messages[0][1].parts:
+                if kind_part == "plain":
+                    assert "github.com" not in val_part and "点颗 Star" not in val_part and "**" not in val_part
+
+            for item in regular_outputs:
+                if item.get("type") == "plain":
+                    txt = item["text"]
+                    assert "github.com" not in txt, f"Unexpected GitHub URL spam in regular command: {txt}"
+                    assert "点颗 Star" not in txt, f"Unexpected Star prompt in regular command: {txt}"
+                    assert "**" not in txt, f"Forbidden Markdown ** in QQ plain text: {txt}"
         finally:
             await plugin.terminate()
             StarTools._override_dir = None

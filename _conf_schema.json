@@ -1,10 +1,10 @@
 {
   "enable_ai_commentary": {
-    "description": "启用零 Key 赛后 AI 锐评",
+    "description": "启用零 Key 赛后 AI 锐评（开源仓库：github.com/rchuanq-byte/astrbot_plugin_esports_poster）",
     "type": "bool",
     "default": true,
     "obvious_hint": true,
-    "hint": "开启后直接复用 AstrBot 当前激活的默认大模型 (get_using_provider) 生成瑞士杂志卷首语风格的赛后锐评，无需额外配置任何第三方 API Key；经过严格程序比分校验，绝不幻觉虚构胜负。"
+    "hint": "开启后直接复用 AstrBot 当前激活的默认大模型 (get_using_provider) 生成瑞士杂志卷首语风格的赛后锐评，无需额外配置任何第三方 API Key；经过严格程序比分校验，绝不幻觉虚构胜负。完整文档与项目主页（觉得好用欢迎点颗 Star）：https://github.com/rchuanq-byte/astrbot_plugin_esports_poster"
   },
   "enable_auto_broadcast": {
     "description": "启用赛后自动群聊战报播报",

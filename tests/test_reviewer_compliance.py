@@ -82,13 +82,56 @@ def test_main_star_structure_and_commands() -> None:
 
 
 def test_manifest_schema_logo_and_readme_images() -> None:
-    meta_txt = (REPO_ROOT / "metadata.yaml").read_text(encoding="utf-8")
+    meta_bytes = (REPO_ROOT / "metadata.yaml").read_bytes()
+    assert not meta_bytes.startswith(b"\xef\xbb\xbf"), "metadata.yaml must not have UTF-8 BOM"
+    meta_txt = meta_bytes.decode("utf-8")
     assert "name: astrbot_plugin_esports_poster" in meta_txt
-    assert "version: v1.0.0" in meta_txt
+    assert "version: v1.0.1" in meta_txt
     assert "author: rchuanq-byte" in meta_txt
+    assert "display_name: 极简电竞战报海报 (CS2 / 无畏契约 Valorant / 英雄联盟 LOL)" in meta_txt
 
-    schema = json.loads((REPO_ROOT / "_conf_schema.json").read_text(encoding="utf-8"))
+    import yaml
+
+    meta = yaml.safe_load(meta_txt)
+    assert isinstance(meta, dict)
+    assert isinstance(meta.get("desc"), str) and "\n" not in meta["desc"].strip()
+    searchable = f"{meta['display_name']} {meta['desc']}".lower()
+    required_seo_terms = (
+        "cs2",
+        "counter-strike",
+        "5e",
+        "完美世界",
+        "完美",
+        "steam",
+        "无畏契约",
+        "valorant",
+        "瓦罗兰特",
+        "瓦",
+        "掌瓦",
+        "瓦商店",
+        "每日商店",
+        "商店",
+        "英雄联盟",
+        "lol",
+        "wegame",
+        "战绩查询",
+        "战绩播报",
+        "极简海报",
+        "ai锐评",
+    )
+    for term in required_seo_terms:
+        assert term in searchable, f"Market search haystack missing SEO term: {term}"
+
+    tags = set(meta.get("tags") or [])
+    for required_tag in ("CS2", "无畏契约", "Valorant", "英雄联盟", "LOL", "每日商店", "WeGame", "战绩播报", "5E", "完美世界", "极简海报"):
+        assert required_tag in tags, f"Missing tag in metadata.yaml: {required_tag}"
+
+    schema_txt = (REPO_ROOT / "_conf_schema.json").read_text(encoding="utf-8")
+    assert "https://github.com/rchuanq-byte/astrbot_plugin_esports_poster" in schema_txt
+    schema = json.loads(schema_txt)
     assert isinstance(schema, dict) and "enable_ai_commentary" in schema and "pw_token" in schema
+    for k, field in schema.items():
+        assert isinstance(field, dict) and "type" in field and "description" in field, f"Invalid schema item {k}"
 
     reqs = (REPO_ROOT / "requirements.txt").read_text(encoding="utf-8")
     assert "aiohttp" in reqs and "Pillow" in reqs
@@ -99,6 +142,8 @@ def test_manifest_schema_logo_and_readme_images() -> None:
         assert im.size == (256, 256), f"logo.png must be 256x256, got {im.size}"
 
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "https://github.com/rchuanq-byte/astrbot_plugin_group_wrapped" in readme
+    assert "同作者极简美学系列插件" in readme
     img_refs = re.findall(r'!\[[^\]]*\]\(([^)]+)\)|<img[^>]+src="([^"]+)"', readme)
     checked = 0
     for a, b in img_refs:

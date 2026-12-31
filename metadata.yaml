@@ -1,7 +1,7 @@
 name: astrbot_plugin_esports_poster
-display_name: 极简电竞战报海报 (CS2 / 无畏契约 / 英雄联盟)
-desc: 瑞士极简主义编辑部美学 (Swiss Minimalist Editorial) 多游戏电竞战报海报插件：开箱即用支持 CS2 (5E对战平台免配置直连 / 完美世界竞技平台)、无畏契约 (掌瓦扫码战绩与每日商店 / WeGame 国服 5v5 实时播报)、英雄联盟国服战绩账本与零额外 Key 的 AstrBot 原生 AI 赛后锐评。
-version: v1.0.0
+display_name: 极简电竞战报海报 (CS2 / 无畏契约 Valorant / 英雄联盟 LOL)
+desc: "瑞士极简主义编辑部美学 (Swiss Minimalist Editorial) 多游戏电竞战绩查询与战绩播报极简海报插件：开箱即用支持 CS2 (Counter-Strike 2 / 5E对战平台免配置直连 / 完美世界竞技平台 Steam 绑定)、无畏契约 Valorant (瓦罗兰特掌瓦扫码战绩、瓦商店每日商店与夜市 / WeGame 国服 5v5 实时播报)、英雄联盟 LOL (WeGame 国服全大区战绩账本) 与零额外 Key 的 AstrBot 原生赛后 AI锐评。"
+version: v1.0.1
 author: rchuanq-byte
 repo: https://github.com/rchuanq-byte/astrbot_plugin_esports_poster
 astrbot_version: ">=4.0.0"
@@ -15,8 +15,12 @@ support_platforms:
 tags:
   - CS2
   - 无畏契约
+  - Valorant
   - 英雄联盟
+  - LOL
   - 战绩播报
   - 5E
   - 完美世界
+  - 每日商店
+  - WeGame
   - 极简海报

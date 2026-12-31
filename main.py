@@ -49,6 +49,8 @@ from .core.wegame_client import (
 )
 
 PLUGIN_ID = "astrbot_plugin_esports_poster"
+PLUGIN_REPO_URL = "https://github.com/rchuanq-byte/astrbot_plugin_esports_poster"
+DEMO_STAR_TIP = f"觉得海报好看的话，欢迎去 GitHub 点颗 Star 支持后续更新：{PLUGIN_REPO_URL}"
 
 
 def _extract_tail(event: AstrMessageEvent, triggers: tuple[str, ...]) -> str:
@@ -85,9 +87,9 @@ def _resolve_plugin_data_dir() -> Path:
 @register(
     PLUGIN_ID,
     "rchuanq-byte",
-    "瑞士极简主义电竞战报与数据海报插件（CS2 5E/完美世界、无畏契约掌瓦/WeGame、英雄联盟国服战绩与赛后自动播报）",
-    "v1.0.0",
-    "https://github.com/rchuanq-byte/astrbot_plugin_esports_poster",
+    "瑞士极简主义电竞战报与数据海报插件（CS2 5E/完美世界、无畏契约 Valorant 掌瓦/WeGame、英雄联盟 LOL 国服战绩与赛后自动播报）",
+    "v1.0.1",
+    PLUGIN_REPO_URL,
 )
 class EsportsPosterPlugin(Star):
     """All-in-One Swiss Minimalist Editorial Esports Poster Plugin for AstrBot."""
@@ -194,7 +196,7 @@ class EsportsPosterPlugin(Star):
         except PosterRenderError as exc:
             yield event.plain_result(f"预览海报渲染失败：{exc}")
             return
-        yield event.plain_result(caption)
+        yield event.plain_result(f"{caption}\n{DEMO_STAR_TIP}")
         yield event.image_result(rendered.image_ref)
 
     @filter.command("电竞帮助", alias={"战报帮助", "esports_help"})

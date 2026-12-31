@@ -10,11 +10,15 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-18181B?style=flat-square)](https://www.python.org/)
 [![Games](https://img.shields.io/badge/Games-CS2%20%7C%20VALORANT%20%7C%20LoL-9E1F28?style=flat-square)](#海报画廊--visual-showcase)
 [![License](https://img.shields.io/badge/License-MIT-27272A?style=flat-square)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/rchuanq-byte/astrbot_plugin_esports_poster?style=flat-square&color=B45309&label=GitHub%20Stars)](https://github.com/rchuanq-byte/astrbot_plugin_esports_poster)
 
-**CS2 (5E对战平台免配置直连 / 完美世界竞技平台) · 无畏契约 (掌瓦扫码 / WeGame) · 英雄联盟国服**  
+**CS2 (5E对战平台免配置直连 / 完美世界竞技平台) · 无畏契约 Valorant (掌瓦扫码 / WeGame) · 英雄联盟 LOL 国服**  
 零毛玻璃 · 零霓虹污染 · 100% 离线矢量与 203 枚内置英雄/特工高清头像 · 原生复用 AstrBot 大模型赛后锐评
 
 </div>
+
+> **⭐ 喜欢这套瑞士极简主义 (Swiss Minimalist Editorial) 视觉设计吗？**  
+> 如果这款插件让你的群聊战报更清爽耐看，欢迎在 GitHub 右上角点亮一颗 **[⭐ Star](https://github.com/rchuanq-byte/astrbot_plugin_esports_poster)** 支持后续游戏接口维护与版式更新！同时也欢迎搭配体验姊妹插件 👉 **[`rchuanq-byte/astrbot_plugin_group_wrapped`（群聊年度总结与极简日报词云）](https://github.com/rchuanq-byte/astrbot_plugin_group_wrapped)**。
 
 ---
 
@@ -119,6 +123,17 @@
 
 ---
 
+## ✨ 同作者极简美学系列插件 (More Swiss Minimalist Plugins)
+
+同一套 **Swiss Minimalist Editorial** 印刷级视觉体系，拒绝花哨毛玻璃与荧光污染，为你的 AstrBot 群聊打造统一克制的数据海报体验：
+
+| 插件仓库 | 核心定位与功能简介 | 适用场景 |
+| :--- | :--- | :--- |
+| **[`rchuanq-byte/astrbot_plugin_group_wrapped`](https://github.com/rchuanq-byte/astrbot_plugin_group_wrapped)** | **群聊年度总结与极简日报词云**：一键回溯群聊历史生成跨年年度总结长卷、每日群报、周报默契榜与瑞士排版词云海报 | 活跃水群 / 跨年年度盘点 / 每日群报 / 瑞士词云 |
+| **[`rchuanq-byte/astrbot_plugin_esports_poster`](https://github.com/rchuanq-byte/astrbot_plugin_esports_poster)** | **极简电竞战报海报**：支持 CS2（5E 免配置 / 完美世界）、无畏契约 Valorant（掌瓦扫码战绩与每日商店 / WeGame）与英雄联盟 LOL 国服 5v5 战报及零 Key AI 锐评 | 开黑车队 / 天梯战绩 / 每日商店 / 赛后播报 |
+
+---
+
 ## English Overview
 
 **`astrbot_plugin_esports_poster`** brings museum-grade **Swiss Minimalist Editorial (`r51`)** post-match scoreboards, 10-match ranked ledgers, daily group digests, and daily weapon store cards for **Counter-Strike 2** (5EPlay zero-token public API & Perfect World Arena), **VALORANT** (Mobile VALORANT QR login & WeGame CN), and **League of Legends** (WeGame CN) to [AstrBot](https://github.com/AstrBotDevs/AstrBot).
@@ -127,6 +142,7 @@
 - **Offline-First Self-Contained Cards**: Bundles 203 WebP portraits (173 LoL champions + 30 VALORANT agents in `527.5 KiB`) under a strict `default-src 'none'; img-src data:` offline Content-Security-Policy.
 - **Dual Render Engine**: Renders locally via headless Playwright (`chromium` / `msedge` / `chrome`) in `<1.2s`, seamlessly falling back to AstrBot's built-in `self.html_render(...)` when Playwright is absent.
 - **Zero-Key Fact-Checked AI Epigraph**: Reuses AstrBot's active LLM (`context.get_using_provider()`) with deterministic regex fact guards so scores and outcomes are never hallucinated.
+- **Sister Plugin**: Pair with [**`rchuanq-byte/astrbot_plugin_group_wrapped`**](https://github.com/rchuanq-byte/astrbot_plugin_group_wrapped) for matching Swiss Minimalist group chat annual wrapped scrolls, daily/weekly digests, and typographic word clouds.
 
 ---
 
